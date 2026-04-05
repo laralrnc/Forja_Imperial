@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forja Imperial</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/10f2e68159.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="transferir.svg">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h1 id="title">Acessar</h1>
+            <form>
+                <div class="input-group">
+                        <div class="input-field" id="nameField">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" placeholder="Nome" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fa-regular fa-id-card"></i>
+                            <input type="text" placeholder="ID" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="Senha" required>
+                        </div>
+                        <p>Esqueceu sua senha? <a href="#">Clique aqui!</a></p>
+                </div>
+                <div class="btn-field">
+                    <button type="button" id="signupBtn">Cadastrar</button>
+                    <button type="button" id="signinBtn" class="disable">Acessar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let signupBtn = document.getElementById("signupBtn");
+        let signinBtn = document.getElementById("signinBtn");
+        let nameField = document.getElementById("nameField");
+        let title = document.getElementById("title");
+
+        signinBtn.onclick = function() {
+            nameField.style.maxHeight = "0";
+            title.innerHTML = "Acessar";
+            signupBtn.classList.add("disable");
+            signinBtn.classList.remove("disable");
+        }
+
+        signupBtn.onclick = function() {
+            nameField.style.maxHeight = "60px";
+            title.innerHTML = "Cadastrar";
+            signupBtn.classList.remove("disable");
+            signinBtn.classList.add("disable");
+        }
+
+    </script>
+</body>
+</html>
